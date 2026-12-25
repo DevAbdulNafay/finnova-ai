@@ -1,0 +1,27 @@
+# Alert thresholds. Source: docs/FINDINGS.md section 4.
+#
+# These are alert thresholds chosen for this tool. They are not industry
+# benchmarks or averages, and no UI text or document may call them benchmarks.
+#
+# The BusinessContext.segment value selects the override block; unknown segments
+# use `generic`. Override blocks inherit every value they do not list.
+
+generic:
+  min_share: 3.0               # ignore cost lines under 3% of sales for expense_outgrowing_revenue
+  rent_alert_share: 12.0
+  ar_rise_days: 7
+  ar_min_days: 30
+  ar_high_days: 60
+  inv_rise_days: 10
+  inv_min_days: 30
+  inv_high_days: 90
+  cushion_weeks: 8             # also used by whatif.cash_cushion_gap
+  cash_floor_weeks: 4          # "below floor" and high-severity cash cover
+  whatif_days: 10
+  volatility_caveat_cv: 25
+
+retail:                        # overrides only; everything else inherits generic
+  rent_alert_share: 10.0
+  ar_min_days: 10              # retail is mostly cash sales; small AR still matters
+  inv_min_days: 30
+  inv_high_days: 60

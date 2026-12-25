@@ -1,0 +1,127 @@
+{
+  "business": "ridgeline_contracting",
+  "findings": [
+    {
+      "id": "F01",
+      "rule_key": "cash_falling_projection",
+      "subject": "projection",
+      "severity": "high",
+      "polarity": "bad",
+      "group": "cash",
+      "evidence_keys": [
+        "cash.last",
+        "net_cash_change_avg_monthly.l3m",
+        "proj_cash.m3",
+        "proj_zero_month"
+      ],
+      "impact_key": "whatif.cash_cushion_gap",
+      "action_key": "build_cash_cushion"
+    },
+    {
+      "id": "F02",
+      "rule_key": "cash_cover_low",
+      "subject": "cover",
+      "severity": "high",
+      "polarity": "bad",
+      "group": "cash",
+      "evidence_keys": [
+        "cash_cover_weeks.last",
+        "cash.last"
+      ],
+      "impact_key": "whatif.cash_cushion_gap",
+      "action_key": "build_cash_cushion"
+    },
+    {
+      "id": "F03",
+      "rule_key": "growth_eating_cash",
+      "subject": "growth",
+      "severity": "high",
+      "polarity": "bad",
+      "group": "working_capital",
+      "evidence_keys": [
+        "revenue_growth_pct.l3m_vs_f3m",
+        "net_cash_change_avg_monthly.l3m",
+        "receivable_days_change.l3m_vs_start"
+      ],
+      "impact_key": "whatif.receivables_faster",
+      "action_key": "chase_receivables"
+    },
+    {
+      "id": "F04",
+      "rule_key": "receivables_stretching",
+      "subject": "receivables",
+      "severity": "high",
+      "polarity": "bad",
+      "group": "working_capital",
+      "evidence_keys": [
+        "receivable_days.start",
+        "receivable_days.last"
+      ],
+      "impact_key": "whatif.receivables_faster",
+      "action_key": "chase_receivables"
+    },
+    {
+      "id": "F05",
+      "rule_key": "margin_steady",
+      "subject": null,
+      "severity": "info",
+      "polarity": "good",
+      "group": "profit",
+      "evidence_keys": [
+        "gross_margin_pct.f3m",
+        "gross_margin_pct.l3m"
+      ],
+      "impact_key": null,
+      "action_key": null
+    },
+    {
+      "id": "F06",
+      "rule_key": "sales_growing_healthily",
+      "subject": null,
+      "severity": "info",
+      "polarity": "good",
+      "group": "revenue",
+      "evidence_keys": [
+        "revenue_growth_pct.l3m_vs_f3m",
+        "gross_margin_change_pp.l3m_vs_f3m"
+      ],
+      "impact_key": null,
+      "action_key": null
+    },
+    {
+      "id": "F07",
+      "rule_key": "cash_outlook_baseline",
+      "subject": null,
+      "severity": "info",
+      "polarity": "neutral",
+      "group": "cash",
+      "evidence_keys": [
+        "cash.last",
+        "net_cash_change_avg_monthly.l3m",
+        "proj_cash.m3",
+        "cash_cover_weeks.last"
+      ],
+      "impact_key": null,
+      "action_key": null
+    }
+  ],
+  "plan": {
+    "headline": "cash_falling_projection",
+    "leaks": [
+      "growth_eating_cash",
+      "receivables_stretching"
+    ],
+    "cash": "cash_falling_projection",
+    "actions": [
+      {
+        "action_key": "build_cash_cushion",
+        "finding": "cash_falling_projection"
+      },
+      {
+        "action_key": "chase_receivables",
+        "finding": "growth_eating_cash"
+      }
+    ],
+    "strength": "margin_steady"
+  }
+}

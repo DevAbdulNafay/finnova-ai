@@ -1,0 +1,145 @@
+{
+  "business": "greenleaf_grocer",
+  "findings": [
+    {
+      "id": "F01",
+      "rule_key": "cash_falling_projection",
+      "subject": "projection",
+      "severity": "high",
+      "polarity": "bad",
+      "group": "cash",
+      "evidence_keys": [
+        "cash.last",
+        "net_cash_change_avg_monthly.l3m",
+        "proj_cash.m3",
+        "proj_zero_month"
+      ],
+      "impact_key": "whatif.cash_cushion_gap",
+      "action_key": "build_cash_cushion"
+    },
+    {
+      "id": "F02",
+      "rule_key": "cash_cover_low",
+      "subject": "cover",
+      "severity": "high",
+      "polarity": "bad",
+      "group": "cash",
+      "evidence_keys": [
+        "cash_cover_weeks.last",
+        "cash.last"
+      ],
+      "impact_key": "whatif.cash_cushion_gap",
+      "action_key": "build_cash_cushion"
+    },
+    {
+      "id": "F03",
+      "rule_key": "growth_eating_cash",
+      "subject": "growth",
+      "severity": "high",
+      "polarity": "bad",
+      "group": "working_capital",
+      "evidence_keys": [
+        "revenue_growth_pct.l3m_vs_f3m",
+        "net_cash_change_avg_monthly.l3m",
+        "receivable_days_change.l3m_vs_start",
+        "inventory_days_change.l3m_vs_start"
+      ],
+      "impact_key": "whatif.inventory_lower",
+      "action_key": "reduce_stock"
+    },
+    {
+      "id": "F04",
+      "rule_key": "expense_outgrowing_revenue",
+      "subject": "rent",
+      "severity": "medium",
+      "polarity": "bad",
+      "group": "expense",
+      "evidence_keys": [
+        "expense_share_pct.rent.f3m",
+        "expense_share_pct.rent.l3m",
+        "expense_growth_pct.rent.l3m_vs_f3m",
+        "revenue_growth_pct.l3m_vs_f3m"
+      ],
+      "impact_key": "whatif.expense_back_to_start.rent",
+      "action_key": "review_rent"
+    },
+    {
+      "id": "F05",
+      "rule_key": "inventory_piling",
+      "subject": "inventory",
+      "severity": "medium",
+      "polarity": "bad",
+      "group": "working_capital",
+      "evidence_keys": [
+        "inventory_days.start",
+        "inventory_days.last"
+      ],
+      "impact_key": "whatif.inventory_lower",
+      "action_key": "reduce_stock"
+    },
+    {
+      "id": "F06",
+      "rule_key": "margin_steady",
+      "subject": null,
+      "severity": "info",
+      "polarity": "good",
+      "group": "profit",
+      "evidence_keys": [
+        "gross_margin_pct.f3m",
+        "gross_margin_pct.l3m"
+      ],
+      "impact_key": null,
+      "action_key": null
+    },
+    {
+      "id": "F07",
+      "rule_key": "sales_growing_healthily",
+      "subject": null,
+      "severity": "info",
+      "polarity": "good",
+      "group": "revenue",
+      "evidence_keys": [
+        "revenue_growth_pct.l3m_vs_f3m",
+        "gross_margin_change_pp.l3m_vs_f3m"
+      ],
+      "impact_key": null,
+      "action_key": null
+    },
+    {
+      "id": "F08",
+      "rule_key": "cash_outlook_baseline",
+      "subject": null,
+      "severity": "info",
+      "polarity": "neutral",
+      "group": "cash",
+      "evidence_keys": [
+        "cash.last",
+        "net_cash_change_avg_monthly.l3m",
+        "proj_cash.m3",
+        "cash_cover_weeks.last"
+      ],
+      "impact_key": null,
+      "action_key": null
+    }
+  ],
+  "plan": {
+    "headline": "cash_falling_projection",
+    "leaks": [
+      "growth_eating_cash",
+      "expense_outgrowing_revenue:rent",
+      "inventory_piling"
+    ],
+    "cash": "cash_falling_projection",
+    "actions": [
+      {
+        "action_key": "build_cash_cushion",
+        "finding": "cash_falling_projection"
+      },
+      {
+        "action_key": "reduce_stock",
+        "finding": "growth_eating_cash"
+      }
+    ],
+    "strength": "margin_steady"
+  }
+}

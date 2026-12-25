@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/*
+ * Client Translator — Financial Intelligence SaaS Design Tokens
+ * Warm alabaster canvas (#F8F7F4), deep charcoal ink & sidebar (#202126 / #1C1D22),
+ * soft lavender (#E9E5F4), warm peach (#F8E8DF), muted mint (#E5EFE7), and crisp white (#FFFFFF).
+ */
+@theme {
+  --color-paper: #f8f7f4;
+  --color-surface: #ffffff;
+  --color-surface-2: #f2f1ec;
+  --color-ink: #202126;
+  --color-muted: #686b78;
+  --color-line: #e6e4dd;
+
+  /* Core SaaS Accents */
+  --color-lavender: #e9e5f4;
+  --color-lavender-ink: #4b3f72;
+  --color-peach: #f8e8df;
+  --color-peach-ink: #8c4a2f;
+  --color-mint: #e5efe7;
+  --color-mint-ink: #245c3e;
+  --color-slate-blue: #e4ebf5;
+  --color-slate-blue-ink: #34547a;
+
+  /* Primary interactive emphasis (deep charcoal + muted indigo-slate) */
+  --color-accent: #202126;
+  --color-teal: #34547a;
+  --color-teal-soft: #e4ebf5;
+  --color-accent-soft: #e9e5f4;
+  --color-on-accent: #ffffff;
+
+  /* Dark sidebar & emphasis surfaces */
+  --color-dark: #1c1d22;
+  --color-dark-2: #282a32;
+  --color-on-dark: #f8f7f4;
+
+  /* Semantic statuses (always paired with icon + text) */
+  --color-verified: #245c3e;
+  --color-verified-soft: #e5efe7;
+  --color-caution: #9a5226;
+  --color-caution-soft: #f8e8df;
+  --color-danger: #b43c3c;
+  --color-danger-soft: #fbeaea;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+select {
+  color-scheme: light;
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+}
+
+option {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+/* Source chip (docs/UI_SPEC.md section 5): every figure in the memo is a chip
+   with a CSS-only tooltip that opens on hover AND on keyboard focus. */
+.fig {
+  position: relative;
+  border-bottom: 1px dotted var(--color-teal);
+  cursor: help;
+  white-space: nowrap;
+  border-radius: 3px;
+  padding: 0 2px;
+  background-color: #f3f1f9;
+}
+
+.fig:hover,
+.fig:focus-visible {
+  background-color: var(--color-lavender);
+  outline: 2px solid var(--color-lavender-ink);
+  outline-offset: 1px;
+}
+
+.fig[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  z-index: 30;
+  width: max-content;
+  max-width: 18rem;
+  white-space: normal;
+  background: var(--color-dark);
+  color: var(--color-on-dark);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(28, 29, 34, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 120ms ease;
+  pointer-events: none;
+}
+
+.fig[data-tip]:hover::after,
+.fig[data-tip]:focus::after,
+.fig[data-tip]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .fig {
+    border-bottom: none;
+    background: transparent;
+  }
+  .fig[data-tip]::after {
+    display: none;
+  }
+}

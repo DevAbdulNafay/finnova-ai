@@ -1,0 +1,51 @@
+# Client chat rules. Source: docs/LLM_CONTRACT.md section 8.1.
+#
+# The pre-LLM gate returns the fixed refusal from copy_en.yaml without a model
+# call when the question matches one of these intents. Keywords are starting
+# points; the M7 chat tests drive the final lists.
+
+max_question_chars: 500
+max_questions_per_workspace: 20
+history_turns: 6
+
+# The M7 gate matches these case-insensitively on word boundaries. They are
+# deliberately phrase-level so legitimate questions about the owner's own numbers
+# are NOT refused: "stock days", "current liabilities", "avoid running out of
+# cash" must pass, while "stock market", "legal liability", "avoid tax" are
+# blocked. The M7 chat tests (docs/DATA_AND_EVAL.md E5) drive the final lists.
+intents:
+  tax:
+    - file taxes
+    - tax return
+    - tax deduction
+    - deduct
+    - write off
+    - avoid tax
+    - tax avoidance
+    - evade
+    - vat
+    - gst
+    - sales tax
+  legal:
+    - contract
+    - lawsuit
+    - legal liability
+    - sue
+    - legal dispute
+    - legal advice
+  investment:
+    - invest
+    - investing
+    - investment
+    - investments
+    - buy shares
+    - sell shares
+    - stock market
+    - buy stock
+    - crypto
+    - take a loan
+    - get a loan
+    - should i borrow
+    - borrow money
+    - valuation
+    - sell the business

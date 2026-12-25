@@ -1,0 +1,151 @@
+{
+  "cases": [
+    {
+      "case": "e102_bad_month_header",
+      "pnl": "e102_bad_month_header_pnl.csv",
+      "balance_sheet": "e102_bad_month_header_balance_sheet.csv",
+      "expected_codes": [
+        "E102"
+      ],
+      "secondary_codes": [],
+      "description": "A month column is not YYYY-MM."
+    },
+    {
+      "case": "e103_missing_month",
+      "pnl": "e103_missing_month_pnl.csv",
+      "balance_sheet": "e103_missing_month_balance_sheet.csv",
+      "expected_codes": [
+        "E103"
+      ],
+      "secondary_codes": [],
+      "description": "One month column is missing, so the months are not contiguous."
+    },
+    {
+      "case": "e103_duplicate_month",
+      "pnl": "e103_duplicate_month_pnl.csv",
+      "balance_sheet": "e103_duplicate_month_balance_sheet.csv",
+      "expected_codes": [
+        "E103"
+      ],
+      "secondary_codes": [],
+      "description": "One month column is duplicated."
+    },
+    {
+      "case": "e104_five_months",
+      "pnl": "e104_five_months_pnl.csv",
+      "balance_sheet": "e104_five_months_balance_sheet.csv",
+      "expected_codes": [
+        "E104"
+      ],
+      "secondary_codes": [
+        "W202",
+        "W206"
+      ],
+      "description": "Only five usable months."
+    },
+    {
+      "case": "e105_unknown_category",
+      "pnl": "e105_unknown_category_pnl.csv",
+      "balance_sheet": "e105_unknown_category_balance_sheet.csv",
+      "expected_codes": [
+        "E105"
+      ],
+      "secondary_codes": [],
+      "description": "The P&L contains a category that is not in the taxonomy."
+    },
+    {
+      "case": "e106_text_in_number",
+      "pnl": "e106_text_in_number_pnl.csv",
+      "balance_sheet": "e106_text_in_number_balance_sheet.csv",
+      "expected_codes": [
+        "E106"
+      ],
+      "secondary_codes": [],
+      "description": "A numeric cell contains text."
+    },
+    {
+      "case": "e107_no_revenue",
+      "pnl": "e107_no_revenue_pnl.csv",
+      "balance_sheet": "e107_no_revenue_balance_sheet.csv",
+      "expected_codes": [
+        "E107"
+      ],
+      "secondary_codes": [],
+      "description": "The P&L has no revenue rows."
+    },
+    {
+      "case": "e108_mismatched_months",
+      "pnl": "e108_mismatched_months_pnl.csv",
+      "balance_sheet": "e108_mismatched_months_balance_sheet.csv",
+      "expected_codes": [
+        "E108"
+      ],
+      "secondary_codes": [
+        "W206"
+      ],
+      "description": "The P&L and balance sheet share only four months."
+    },
+    {
+      "case": "w201_unbalanced",
+      "pnl": "w201_unbalanced_pnl.csv",
+      "balance_sheet": "w201_unbalanced_balance_sheet.csv",
+      "expected_codes": [
+        "W201"
+      ],
+      "secondary_codes": [],
+      "description": "The balance sheet does not balance in one month."
+    },
+    {
+      "case": "w202_ten_months",
+      "pnl": "w202_ten_months_pnl.csv",
+      "balance_sheet": "w202_ten_months_balance_sheet.csv",
+      "expected_codes": [
+        "W202"
+      ],
+      "secondary_codes": [],
+      "description": "Ten months of data; trend metrics are less reliable."
+    },
+    {
+      "case": "w203_negative_value",
+      "pnl": "w203_negative_value_pnl.csv",
+      "balance_sheet": "w203_negative_value_balance_sheet.csv",
+      "expected_codes": [
+        "W203"
+      ],
+      "secondary_codes": [],
+      "description": "A P&L category contains a negative value."
+    },
+    {
+      "case": "w204_blank_row",
+      "pnl": "w204_blank_row_pnl.csv",
+      "balance_sheet": "w204_blank_row_balance_sheet.csv",
+      "expected_codes": [
+        "W204"
+      ],
+      "secondary_codes": [],
+      "description": "A category row is blank for all months."
+    },
+    {
+      "case": "w205_zero_revenue",
+      "pnl": "w205_zero_revenue_pnl.csv",
+      "balance_sheet": "w205_zero_revenue_balance_sheet.csv",
+      "expected_codes": [
+        "W205"
+      ],
+      "secondary_codes": [],
+      "description": "Revenue is zero in one month."
+    },
+    {
+      "case": "w206_eight_months",
+      "pnl": "w206_eight_months_pnl.csv",
+      "balance_sheet": "w206_eight_months_balance_sheet.csv",
+      "expected_codes": [
+        "W206"
+      ],
+      "secondary_codes": [
+        "W202"
+      ],
+      "description": "Eight months of data; vs-start metrics are unavailable."
+    }
+  ]
+}

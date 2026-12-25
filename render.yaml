@@ -1,0 +1,77 @@
+# Render Blueprint for the Client Translator API + Postgres.
+# (docs/DECISIONS.md O5: web on Vercel, API on a streaming-capable host, managed
+# Postgres.) In Render: New -> Blueprint -> point at this repo. Render reads this
+# file and creates the web service and the database. Set the secret values
+# (marked sync: false) in the dashboard after the first sync.
+#
+# Notes:
+# - The API is installed editable (pip install -e .) on purpose: the core
+#   package loads config/*.yaml via paths relative to its source files, so it
+#   must stay in the repo checkout rather than be copied into site-packages.
+# - Migrations run in buildCommand so they also work on the free plan (where
+#   preDeployCommand can be restricted). They are idempotent (upgrade head).
+# - Free web services sleep after ~15 min idle -> first request is slow
+#   (cold start). The free Postgres instance expires ~30 days after creation.
+#   Both are noted in the README.
+
+services:
+  - type: web
+    name: client-translator-api
+    runtime: python
+    plan: free
+    region: oregon            # change to the region nearest you / your users
+    healthCheckPath: /api/ready
+    buildCommand: "pip install --upgrade pip && pip install -e . && python -m alembic upgrade head"
+    startCommand: "python -m uvicorn api.main:app --host 0.0.0.0 --port $PORT --no-access-log"
+    envVars:
+      # Pin the interpreter (project requires >=3.12).
+      - key: PYTHON_VERSION
+        value: "3.12.10"
+
+      # Database connection string, injected from the Postgres instance below.
+      - key: DATABASE_URL
+        fromDatabase:
+          name: client-translator-db
+          property: connectionString
+
+      # Allowed browser origin(s) for CORS. Comma-separate to allow more than
+      # one (e.g. production + preview + localhost). Set after the web app is
+      # deployed, to its Vercel URL. No trailing slash.
+      - key: WEB_ORIGIN
+        sync: false
+
+      # --- LLM provider (free path = groq) --------------------------------
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY          # secret: paste in the dashboard
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_BASE_URL
+        value: https://api.groq.com/openai/v1
+
+      # Set to 1 to run without any LLM key (memos built from a template using
+      # the real computed numbers). Set to 0 to use the live groq model above.
+      - key: FIXTURE_MODE
+        value: "0"
+
+      # --- behaviour / limits --------------------------------------------
+      - key: NUMBER_MODE
+        value: literal
+      - key: MAX_RETRIES
+        value: "2"
+      - key: LLM_TIMEOUT_S
+        value: "40"
+      - key: REPLAY_ENABLED
+        value: "1"
+      - key: RETENTION_DAYS
+        value: "7"
+      - key: GENERATE_LIMIT_PER_HOUR
+        value: "20"
+
+databases:
+  - name: client-translator-db
+    plan: free
+    databaseName: client_translator
+    user: client_translator
+    region: oregon            # must match the web service region above

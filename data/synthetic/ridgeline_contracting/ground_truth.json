@@ -1,0 +1,16 @@
+{
+  "business": "ridgeline_contracting",
+  "required": [
+    "receivables_stretching",
+    "cash_cover_low",
+    "cash_falling_projection",
+    "growth_eating_cash"
+  ],
+  "allowed_extra": [
+    "liquidity_tight",
+    "net_margin_slide",
+    "sales_growing_healthily",
+    "margin_steady"
+  ],
+  "notes": "Receivable days stretch from 38 to 63 as sales grow, and the credit line rises from $20,000 to $55,000. Cash cover falls below 4 weeks and the simple trend projection goes negative in month 3."
+}

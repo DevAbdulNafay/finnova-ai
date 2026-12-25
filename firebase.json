@@ -1,0 +1,31 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "hosting": {
+    "site": "finnova-pro",
+    "public": "logs/firebase-release/out",
+    "ignore": ["**/.*", "**/node_modules/**", "**/*.map", "**/*.log"],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          { "key": "Referrer-Policy", "value": "no-referrer" },
+          { "key": "X-Content-Type-Options", "value": "nosniff" },
+          { "key": "X-Frame-Options", "value": "DENY" }
+        ]
+      },
+      {
+        "source": "/_next/static/**",
+        "headers": [{ "key": "Cache-Control", "value": "public,max-age=31536000,immutable" }]
+      }
+    ],
+    "rewrites": [
+      { "source": "/w/*/review", "destination": "/w/shell/review.html" },
+      { "source": "/w/*/lab", "destination": "/w/shell/lab.html" },
+      { "source": "/c/*", "destination": "/c/shell.html" }
+    ]
+  }
+}

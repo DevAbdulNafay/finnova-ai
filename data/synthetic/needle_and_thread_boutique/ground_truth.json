@@ -1,0 +1,12 @@
+{
+  "business": "needle_and_thread_boutique",
+  "required": [
+    "margin_slide",
+    "expense_outgrowing_revenue:marketing"
+  ],
+  "allowed_extra": [
+    "net_margin_slide",
+    "cash_cushion_healthy"
+  ],
+  "notes": "Gross margin slides from 58% to 49% while marketing rises from $1,500 to $3,900 a month. Cash cover stays above 12 weeks."
+}

@@ -1,0 +1,17 @@
+{
+  "business": "greenleaf_grocer",
+  "required": [
+    "inventory_piling",
+    "expense_outgrowing_revenue:rent",
+    "growth_eating_cash"
+  ],
+  "allowed_extra": [
+    "net_margin_slide",
+    "cash_cover_low",
+    "cash_falling_projection",
+    "margin_steady",
+    "rent_heavy",
+    "sales_growing_healthily"
+  ],
+  "notes": "Stock days rise from 22 to 44 while sales grow, and rent steps up 60% in month 7. The stock build, owner draws and debt repayment turn the last-quarter cash change negative."
+}

@@ -1,0 +1,20 @@
+# Word-boundary regex terms rejected in any generated text or action.
+# Source: docs/LLM_CONTRACT.md section 6.3. The English list ships in P0; other
+# languages rely on model refusal behavior plus manual checks (stated limitation).
+terms:
+  - invest
+  - investment
+  - loan
+  - borrow
+  - mortgage
+  - lawsuit
+  - sue
+  - legal advice
+  - tax advice
+  - tax saving
+  - evade
+  - crypto
+  - stock market
+  - shares
+  - dismiss
+  - fire staff

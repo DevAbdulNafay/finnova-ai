@@ -1,0 +1,14 @@
+# Generated contract files must stay byte-identical across operating systems so
+# the CI staleness checks compare cleanly.
+api/openapi.json text eol=lf
+web/lib/api-types.ts text eol=lf
+
+# Generated demo data is committed and compared byte-for-byte by the M1 tests,
+# so keep it LF even on checkouts with core.autocrlf=true.
+data/synthetic/**/*.csv text eol=lf
+data/synthetic/**/*.json text eol=lf
+data/invalid/*.csv text eol=lf
+data/invalid/*.json text eol=lf
+
+# Golden metrics are compared byte-for-byte, so pin LF for their JSON too.
+tests/golden/**/*.json text eol=lf

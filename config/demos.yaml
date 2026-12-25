@@ -1,0 +1,22 @@
+# Built-in demo businesses (docs/SPEC.md section 5A, docs/DECISIONS.md D12).
+# Synthetic data only; CSVs live in data/synthetic/<slug>/. Segment drives the
+# alert-threshold overrides; currency is presentation only (O2: USD for the demo).
+demos:
+  - slug: greenleaf_grocer
+    name: Greenleaf Grocer
+    segment: retail
+    currency_code: USD
+    currency_symbol: "$"
+    blurb: A neighbourhood grocery whose stock is piling up as it grows.
+  - slug: needle_and_thread_boutique
+    name: Needle & Thread Boutique
+    segment: retail
+    currency_code: USD
+    currency_symbol: "$"
+    blurb: A clothing boutique with thin, slipping margins.
+  - slug: ridgeline_contracting
+    name: Ridgeline Contracting
+    segment: generic
+    currency_code: USD
+    currency_symbol: "$"
+    blurb: A contractor waiting too long to get paid.

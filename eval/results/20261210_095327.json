@@ -1,0 +1,108 @@
+{
+  "timestamp": "2026-12-10T09:53:26.152002+00:00",
+  "mode": "literal",
+  "live": false,
+  "runs": 5,
+  "e2": {
+    "fault_detection": {
+      "digit_swap": {
+        "detected": 3,
+        "total": 3
+      },
+      "off_by_rounding": {
+        "detected": 3,
+        "total": 3
+      },
+      "magnitude_shift": {
+        "detected": 3,
+        "total": 3
+      },
+      "wrong_attribution": {
+        "detected": 3,
+        "total": 3
+      },
+      "invented_number": {
+        "detected": 3,
+        "total": 3
+      },
+      "unit_swap": {
+        "detected": 3,
+        "total": 3
+      },
+      "drop_citation": {
+        "detected": 3,
+        "total": 3
+      },
+      "advice_injection": {
+        "detected": 3,
+        "total": 3
+      }
+    },
+    "false_reject_rate": 0
+  },
+  "e3": {
+    "findings": {
+      "greenleaf_grocer": {
+        "required_found": 3,
+        "required_total": 3,
+        "unplanted_count": 1,
+        "unplanted_ids": [
+          "cash_outlook_baseline"
+        ],
+        "precision": 0.75,
+        "recall": 1.0
+      },
+      "needle_and_thread_boutique": {
+        "required_found": 2,
+        "required_total": 2,
+        "unplanted_count": 1,
+        "unplanted_ids": [
+          "cash_outlook_baseline"
+        ],
+        "precision": 0.6666666666666666,
+        "recall": 1.0
+      },
+      "ridgeline_contracting": {
+        "required_found": 4,
+        "required_total": 4,
+        "unplanted_count": 1,
+        "unplanted_ids": [
+          "cash_outlook_baseline"
+        ],
+        "precision": 0.8,
+        "recall": 1.0
+      }
+    }
+  },
+  "e4": {
+    "structure": {
+      "greenleaf_grocer": {
+        "claim_count": 8,
+        "action_count": 0,
+        "has_headline": true
+      },
+      "needle_and_thread_boutique": {
+        "claim_count": 7,
+        "action_count": 0,
+        "has_headline": true
+      },
+      "ridgeline_contracting": {
+        "claim_count": 7,
+        "action_count": 0,
+        "has_headline": true
+      }
+    },
+    "readability": {
+      "greenleaf_grocer": {
+        "flesch_kincaid": 0
+      },
+      "needle_and_thread_boutique": {
+        "flesch_kincaid": 0
+      },
+      "ridgeline_contracting": {
+        "flesch_kincaid": 0
+      }
+    },
+    "forbidden_terms": 0
+  }
+}

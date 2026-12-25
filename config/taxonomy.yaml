@@ -1,0 +1,47 @@
+# Category taxonomy. Source: docs/SPEC.md section 2.
+#
+# Sign convention:
+#   P&L values are positive numbers; the category defines direction. A negative
+#   value (a refund or credit) is allowed with warning W203.
+#   Balance sheet assets and liabilities are positive; equity may be negative.
+#
+# Multiple rows may share a category; ingest sums them.
+
+sign_convention:
+  pnl: "All P&L values are positive; the category defines direction. A negative value (a refund or credit) is allowed with warning W203."
+  balance_sheet: "Assets and liabilities are positive; equity may be negative."
+
+pnl:
+  revenue: "Sales"
+  other_income: "Non-operating income"
+  cogs: "Cost of goods sold / direct costs"
+  payroll: "Wages and salaries"
+  rent: "Premises rent"
+  marketing: "Advertising and promotion"
+  utilities: "Electricity, water, internet, phone"
+  other_opex: "All other operating expenses"
+  depreciation: "Non-cash. Excluded from cash outflow metrics"
+  interest: "Interest paid"
+  tax: "Income tax expense"
+
+balance_sheet:
+  cash: "Cash and bank"
+  accounts_receivable: "Owed by customers"
+  inventory: "Stock"
+  other_current_assets: "Prepayments, deposits"
+  fixed_assets: "Net fixed assets"
+  accounts_payable: "Owed by suppliers"
+  short_term_debt: "Debt due within a year"
+  other_current_liabilities: "Accruals, taxes payable, customer deposits"
+  long_term_debt: "Debt due after a year"
+  equity: "Owner's equity (may be negative)"
+
+# Derived definitions from docs/SPEC.md section 2. Kept as plain formulas so the
+# metrics engine owns the arithmetic.
+definitions:
+  opex: "payroll + rent + marketing + utilities + other_opex"
+  gross_profit: "revenue - cogs"
+  net_profit: "revenue + other_income - cogs - opex - depreciation - interest - tax"
+  current_assets: "cash + accounts_receivable + inventory + other_current_assets"
+  current_liabilities: "accounts_payable + short_term_debt + other_current_liabilities"
+  cash_costs_per_month: "cogs + opex + interest + tax (excludes depreciation)"

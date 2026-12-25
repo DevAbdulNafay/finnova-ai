@@ -1,0 +1,21 @@
+# Numbers that come from memo structure, not data. Source: docs/LLM_CONTRACT.md
+# section 6.4. Everything else numeric must match a metric.
+#
+# Extend only with memo-structure literals. Never add a data figure here.
+# These match the period phrases the narration model legitimately echoes from
+# metric period labels (docs/METRICS.md, config/copy_en.yaml metrics.periods),
+# so a templated clean memo gets zero false rejects (the M5a target). Spelled and
+# digit forms are both listed because the model may write either.
+patterns:
+  - "next 3 months"
+  - "last 3 months"
+  - "first 3 months"
+  - "previous 3 months"
+  - "within 3 months"
+  - "next three months"
+  - "last three months"
+  - "first three months"
+  - "previous three months"
+  - "12 months"
+  - "one month"
+  - "two things"

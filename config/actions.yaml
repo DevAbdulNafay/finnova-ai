@@ -1,0 +1,67 @@
+# Action library. Source: docs/FINDINGS.md section 3.
+#
+# Each action has a key, the canonical meaning the LLM must stay within, and the
+# impact metric it pairs with (if any). The LLM phrases the action in plain
+# language using only the evidence figures of its finding.
+#
+# `fallback_text` is the deterministic, number-free sentence used when an action
+# claim cannot be verified and is dropped (docs/LLM_CONTRACT.md section 6.5). Each
+# stays within the action's `meaning`, uses review/check/follow-up verbs, promises
+# no result, and carries no figure. Drafted for M5b; reword before shipping.
+
+actions:
+  chase_receivables:
+    meaning: "Follow up on late customer payments and shorten payment terms"
+    impact_metric: "whatif.receivables_faster"
+    fallback_text: "Follow up on late customer payments and look at tightening your payment terms."
+  reduce_stock:
+    meaning: "Slow reordering and clear slow-moving stock"
+    impact_metric: "whatif.inventory_lower"
+    fallback_text: "Review your stock levels, slow reordering where you can, and clear slow-moving items."
+  review_rent:
+    meaning: "Review how the premises cost compares to sales; talk to the landlord or review space use"
+    impact_metric: "whatif.expense_back_to_start.rent"
+    fallback_text: "Review how your premises cost compares to sales, and talk to your landlord or rethink your space."
+  review_payroll_hours:
+    meaning: "Review staffing hours against sales"
+    impact_metric: "whatif.expense_back_to_start.payroll"
+    fallback_text: "Review your staffing hours against sales and check where they can be better matched."
+  review_marketing_return:
+    meaning: "Check what sales the marketing spend is producing"
+    impact_metric: "whatif.expense_back_to_start.marketing"
+    fallback_text: "Check what sales your marketing spend is bringing in before committing more to it."
+  review_cost_line:
+    meaning: "Review the named cost line that is growing faster than sales"
+    impact_metric: "whatif.expense_back_to_start.{c}"
+    fallback_text: "Review the cost line that is growing faster than sales and look for ways to rein it in."
+  review_pricing_and_supplier_costs:
+    meaning: "Check prices, discounts, and supplier costs behind the margin drop"
+    impact_metric: "whatif.margin_back_to_start"
+    fallback_text: "Check your prices, discounts and supplier costs to understand the pressure on your margin."
+  build_cash_cushion:
+    meaning: "Set a target cash cushion and plan to reach it"
+    impact_metric: "whatif.cash_cushion_gap"
+    fallback_text: "Set a target cash cushion and make a simple plan to build towards it."
+  review_sales_drivers:
+    meaning: "Look at which products, customers, or days drove the sales drop"
+    impact_metric: null
+    fallback_text: "Look at which products, customers or days are behind the change in your sales."
+  monthly_cash_check:
+    meaning: "Generic: look at cash and unpaid invoices weekly"
+    impact_metric: null
+    fallback_text: "Look at your cash and unpaid invoices each week so nothing takes you by surprise."
+  book_review_call:
+    meaning: "Generic: discuss the numbers with the accountant"
+    impact_metric: null
+    fallback_text: "Set up a call with your accountant to go through these numbers together."
+
+# Forbidden in any action or claim (docs/FINDINGS.md section 3). Actions say
+# "review", "check", "follow up", "set a target"; they never promise a result.
+forbidden_phrasing:
+  - "advice to borrow or take on debt"
+  - "invest"
+  - "buy or sell assets"
+  - "change tax treatment"
+  - "delay tax or legal obligations"
+  - "dismiss named staff"
+  - "legal advice"

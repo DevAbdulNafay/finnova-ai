@@ -1,0 +1,85 @@
+{
+  "business": "needle_and_thread_boutique",
+  "findings": [
+    {
+      "id": "F01",
+      "rule_key": "margin_slide",
+      "subject": null,
+      "severity": "high",
+      "polarity": "bad",
+      "group": "profit",
+      "evidence_keys": [
+        "gross_margin_pct.f3m",
+        "gross_margin_pct.l3m",
+        "gross_margin_change_pp.l3m_vs_f3m"
+      ],
+      "impact_key": "whatif.margin_back_to_start",
+      "action_key": "review_pricing_and_supplier_costs"
+    },
+    {
+      "id": "F02",
+      "rule_key": "expense_outgrowing_revenue",
+      "subject": "marketing",
+      "severity": "high",
+      "polarity": "bad",
+      "group": "expense",
+      "evidence_keys": [
+        "expense_share_pct.marketing.f3m",
+        "expense_share_pct.marketing.l3m",
+        "expense_growth_pct.marketing.l3m_vs_f3m",
+        "revenue_growth_pct.l3m_vs_f3m"
+      ],
+      "impact_key": "whatif.expense_back_to_start.marketing",
+      "action_key": "review_marketing_return"
+    },
+    {
+      "id": "F03",
+      "rule_key": "cash_cushion_healthy",
+      "subject": null,
+      "severity": "info",
+      "polarity": "good",
+      "group": "cash",
+      "evidence_keys": [
+        "cash_cover_weeks.last",
+        "net_cash_change_avg_monthly.l3m"
+      ],
+      "impact_key": null,
+      "action_key": null
+    },
+    {
+      "id": "F04",
+      "rule_key": "cash_outlook_baseline",
+      "subject": null,
+      "severity": "info",
+      "polarity": "neutral",
+      "group": "cash",
+      "evidence_keys": [
+        "cash.last",
+        "net_cash_change_avg_monthly.l3m",
+        "proj_cash.m3",
+        "cash_cover_weeks.last"
+      ],
+      "impact_key": null,
+      "action_key": null
+    }
+  ],
+  "plan": {
+    "headline": "margin_slide",
+    "leaks": [
+      "margin_slide",
+      "expense_outgrowing_revenue:marketing"
+    ],
+    "cash": "cash_outlook_baseline",
+    "actions": [
+      {
+        "action_key": "review_pricing_and_supplier_costs",
+        "finding": "margin_slide"
+      },
+      {
+        "action_key": "review_marketing_return",
+        "finding": "expense_outgrowing_revenue:marketing"
+      }
+    ],
+    "strength": "cash_cushion_healthy"
+  }
+}

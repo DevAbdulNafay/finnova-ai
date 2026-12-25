@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Databases
+dev.db
+*.db
+*.sqlite3
+
+# Environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sqlite
+web/.env.local
+
+# Web
+web/node_modules/
+web/.next/
+web/out/
+web/coverage/
+web/playwright-report/
+web/test-results/
+
+# Local run logs (silent launcher)
+logs/
+.firebase/
+.vercel/
+.env.local
+firebase-debug*.log
+
+# OS and editors
+.DS_Store
+Thumbs.db

@@ -21,7 +21,7 @@ test("demo → generate → edit blocked → approve → client unlocks → chat
 
   // Edit the first claim to a figure that exists nowhere: approval must block.
   await page.getByRole("button", { name: "Edit" }).first().click();
-  await page.getByLabel("Edit").fill("The total came to $123456789 for the period under review.");
+  await page.getByRole("textbox", { name: "Edit", exact: true }).fill("The total came to $123456789 for the period under review.");
   await page.getByRole("button", { name: "Save", exact: true }).click();
 
   const approveButton = page.getByRole("button", { name: "Approve and release to client" });

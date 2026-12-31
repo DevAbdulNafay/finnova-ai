@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, startTransition, useContext, useEffect, useState, type ReactNode } from "react";
 
 import { getCopy, type Copy } from "./api";
 
@@ -25,7 +25,7 @@ export function CopyProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     getCopy()
       .then((loaded) => {
-        if (!cancelled) setCopy(loaded);
+        if (!cancelled) startTransition(() => setCopy(loaded));
       })
       .catch(() => {
         if (!cancelled) setError(true);
@@ -43,8 +43,6 @@ export function CopyProvider({ children }: { children: ReactNode }) {
       </main>
     );
   }
-
-  if (copy === null) return <p role="status">Loading...</p>;
 
   return <CopyContext.Provider value={{ copy, error }}>{children}</CopyContext.Provider>;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, startTransition, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 
 import { getCopy, type Copy } from "./api";
 
@@ -25,7 +25,7 @@ export function CopyProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     getCopy()
       .then((loaded) => {
-        if (!cancelled) startTransition(() => setCopy(loaded));
+        if (!cancelled) setCopy(loaded);
       })
       .catch(() => {
         if (!cancelled) setError(true);
@@ -76,8 +76,12 @@ export interface CopyApi {
   error: boolean;
 }
 
+const subscribe = () => () => {};
+
 export function useCopy(): CopyApi {
-  const { copy, error } = useContext(CopyContext);
+  const { copy: current, error } = useContext(CopyContext);
+  // A route may hydrate after the provider has already fetched the copy.
+  const copy = useSyncExternalStore(subscribe, () => current, () => null);
   return {
     t: (path, vars) => {
       const value = lookup(copy, path);

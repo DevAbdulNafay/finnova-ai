@@ -44,6 +44,8 @@ export function CopyProvider({ children }: { children: ReactNode }) {
     );
   }
 
+  if (copy === null) return <p role="status">Loading...</p>;
+
   return <CopyContext.Provider value={{ copy, error }}>{children}</CopyContext.Provider>;
 }
 
